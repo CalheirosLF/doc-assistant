@@ -1,0 +1,7 @@
+# Test-only dependencies. The real embedder (sentence-transformers/torch)
+# is intentionally NOT here: tests use a deterministic fake embedder, so
+# they run anywhere with no model download and no infrastructure.
+fastapi==0.115.6
+pydantic==2.10.4
+httpx==0.28.1
+pytest==8.3.4
