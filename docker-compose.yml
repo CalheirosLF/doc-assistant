@@ -6,9 +6,13 @@ services:
     environment:
       DATABASE_URL: postgresql://docassistant:docassistant@postgres:5432/docassistant
       EMBEDDING_MODEL: paraphrase-multilingual-MiniLM-L12-v2
+      OLLAMA_URL: http://ollama:11434
+      OLLAMA_MODEL: qwen2.5:1.5b
     depends_on:
       postgres:
         condition: service_healthy
+      ollama:
+        condition: service_started
     volumes:
       # Cache the downloaded embedding model between restarts.
       - model-cache:/home/appuser/.cache
@@ -29,6 +33,16 @@ services:
       timeout: 3s
       retries: 10
 
+  # Phase 2: local LLM. Pull the model once after the first start:
+  #   docker compose exec ollama ollama pull qwen2.5:1.5b
+  ollama:
+    image: ollama/ollama:latest
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama-data:/root/.ollama
+
 volumes:
   postgres-data:
   model-cache:
+  ollama-data:

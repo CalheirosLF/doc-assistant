@@ -25,3 +25,22 @@ class SearchHit(BaseModel):
 class SearchOut(BaseModel):
     query: str
     results: list[SearchHit]
+
+
+class AskIn(BaseModel):
+    question: str = Field(min_length=1, examples=["O que o manual diz sobre gatos?"])
+    k: int = Field(default=5, ge=1, le=20, description="How many chunks to retrieve")
+
+
+class Citation(BaseModel):
+    source: int  # matches the [1], [2] markers in the answer
+    document_id: str
+    title: str
+    text: str
+    score: float
+
+
+class AskOut(BaseModel):
+    question: str
+    answer: str
+    citations: list[Citation]
